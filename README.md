@@ -1,0 +1,8 @@
+
+# StudyBuddy – 14 Days of AI Agents
+
+StudyBuddy is an AI-powered study assistant that I aim to build as part of the 14 Days of AI Agent Challenge by Codebasics. The goal is to create an intelligent learning companion that can understand study materials, answer questions, summarize documents, and help students learn more effectively. Throughout this challenge, I will explore AI, Machine Learning, Deep Learning, Generative AI, LLMs, and AI Agents while documenting my progress and gradually building StudyBuddy.
+
+## Learning Journey
+
+- Day 01 – Introduction to AI, ML, DL and GenAI
