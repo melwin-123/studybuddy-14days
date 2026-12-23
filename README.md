@@ -8,3 +8,5 @@ StudyBuddy KotobaAI is an AI-powered study assistant to learn Japanese that I ai
 - Day 01 – Introduction to AI, ML, DL and GenAI
 
 - Day 02 – Connecting KotobaAI to an LLM
+
+- Day 03 - Open and Closed Models: Groq, Ollama and LangChain
