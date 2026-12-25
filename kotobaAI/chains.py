@@ -1,9 +1,11 @@
-
+import random
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
 from kotobaAI.llm import get_llm
+
+from kotobaAI.schemas import FlashcardSet, QuizSet
 
 
 # Initialize the model and parser
@@ -64,3 +66,45 @@ study_chain = (
     | llm
     | parser
 )
+
+
+def make_flashcards(topic):
+    structured_llm = llm.with_structured_output(FlashcardSet)
+
+    prompt = f"""
+    Create exactly five useful flashcards about {topic}
+    for someone learning Japanese.
+
+    Each flashcard must have:
+    - A clear question
+    - A correct and concise answer
+
+    Use English for explanations.
+    """
+
+    return structured_llm.invoke(prompt)
+
+
+def make_quiz(topic):
+    structured_llm = llm.with_structured_output(QuizSet)
+
+    prompt = f"""
+    Create exactly three multiple-choice questions about {topic}
+    for someone learning Japanese.
+
+    Each question must have exactly four options.
+    Set correct_option_index to the zero-based index
+    of the correct answer (0, 1, 2 or 3).
+
+    Use English for questions and explanations.
+    """
+
+    quiz_set = structured_llm.invoke(prompt)
+
+    for question in quiz_set.questions:
+        correct_answer = question.options[question.correct_option_index]
+        random.shuffle(question.options)
+        question.correct_option_index = question.options.index(correct_answer)
+
+    return quiz_set
+
