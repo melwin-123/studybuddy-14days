@@ -13,4 +13,6 @@ StudyBuddy KotobaAI is an AI-powered study assistant to learn Japanese that I ai
 
 - Day 04 - Prompt Templates and My First Chains
 
-- Day 05 - Structured Output with Pydantic
+- Day 05 - Structured Output: Flashcards and Quizzes
+
+- Day 06 - A Chatbot That Remembers

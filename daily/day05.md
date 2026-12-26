@@ -1,4 +1,4 @@
-# Day 5 – Structured Output with Pydantic
+# Day 5 – Structured Output: Flashcards and Quizzes
 
 ## 🎯 Objective
 
