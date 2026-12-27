@@ -48,7 +48,7 @@ revision_prompt = ChatPromptTemplate.from_messages([
         Keep the points clear, accurate and easy to remember.
         Use a numbered list.
         
-        Keep each revision point to a maximum of two sentences.
+        Keep each revision point to a maximum of 3 sentences.
         Avoid unnecessary details."""
     ),
     (

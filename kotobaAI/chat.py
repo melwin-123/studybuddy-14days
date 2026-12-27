@@ -17,6 +17,6 @@ def chat(history, user_text):
     history.append(reply)
 
     
-    history = [history[0]] + history[-4:]
+    history = [history[0]] + history[-10 :]
 
     return reply.content, history

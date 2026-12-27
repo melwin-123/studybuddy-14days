@@ -1,18 +1,104 @@
+# StudyBuddy : KotobaAI – Japanese Learning Agent
 
-# StudyBuddy – 14 Days of AI Agents
+An AI-powered Japanese learning assistant built using Python, LangChain, and Groq.
 
-StudyBuddy KotobaAI is an AI-powered study assistant to learn Japanese that I aim to build as part of the 14 Days of AI Agent Challenge by Codebasics. The goal is to create an intelligent learning companion that can understand study materials, answer questions, summarize documents, and help students learn more effectively. Throughout this challenge, I will explore AI, Machine Learning, Deep Learning, Generative AI, LLMs, and AI Agents while documenting my progress and gradually building StudyBuddy.
+KotobaAI is my project for the 14 Days of AI Agents Challenge by Codebasics.
 
-## Learning Journey
+The goal is to build an interactive AI learning companion that helps learners study Japanese through explanations, conversations, flashcards, and quizzes.
 
-- Day 01 – Introduction to AI, ML, DL and GenAI
+## ✨ Features
 
-- Day 02 – Connecting KotobaAI to an LLM
+- 💬  AI Chatbot: Chat with a friendly Japanese learning assistant.
+- 📖  Topic Explanations: Generate explanations and revision notes.
+- 🗂️  Flashcards: Generate structured flashcards for Japanese topics.
+- 📝  Quiz Generation: Generate multiple-choice Japanese learning questions.
+- 🧠  Conversation Memory: Maintain recent conversation history.
+- 🌐  Streamlit UI: Interact with KotobaAI through a web application.
 
-- Day 03 - Open and Closed Models: Groq, Ollama and LangChain
+## 🖥️ Application Preview
 
-- Day 04 - Prompt Templates and My First Chains
+Here is a preview of the KotobaAI application:
 
-- Day 05 - Structured Output: Flashcards and Quizzes
+![KotobaAI Streamlit Application](screenshots/kotobaai.png)
 
-- Day 06 - A Chatbot That Remembers
+## 📚 Learning Journey – 14 Days of AI Agents
+
+### Day 01 – Introduction to AI, ML, DL and GenAI
+Explored the fundamentals of Artificial Intelligence, Machine Learning, Deep Learning, and Generative AI.
+
+### Day 02 – Connecting KotobaAI to an LLM
+Set up Groq and LangChain to connect the project to a Large Language Model.
+
+### Day 03 – LLM Model Comparison
+Compared different cloud-based LLMs and explored their response quality, speed, and behaviour.
+
+### Day 04 – Prompt Templates and My First Chains
+Created prompt templates and built reusable LangChain workflows using LCEL.
+
+### Day 05 – Structured Output: Flashcards and Quizzes
+Used Pydantic schemas and structured output to generate flashcards and multiple-choice quizzes.
+
+### Day 06 – A Chatbot That Remembers
+Implemented conversational history and a system persona to make KotobaAI behave like a Japanese learning assistant.
+
+### Day 07 – Mini Project: Streamlit Web Application
+Integrated the chatbot, explanation chain, and flashcard generator into an interactive Streamlit application.
+
+### Day 08–14 – Coming Soon
+Continuing to explore AI agents and improve KotobaAI with new capabilities.
+
+## 🛠️ Tech Stack
+
+- Python
+- LangChain
+- Groq
+- Pydantic
+- Streamlit
+- Git & GitHub
+
+## 🚀 Run Locally
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/melwin-123/studybuddy-14days.git
+cd studybuddy-14days
+```
+
+2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL2=your_groq_model_name
+```
+
+5. Run the application
+
+```bash
+streamlit run app.py
+```
+
+## 🎯 Project Goal
+
+Build a Japanese learning AI agent from the ground up while exploring LLMs, prompt engineering, structured outputs, conversational memory, and AI agent development.
+
+This is an ongoing learning project, and there is more to come!
+
+---
+
+Built with ❤️ while learning AI Agents
