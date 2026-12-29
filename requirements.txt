@@ -4,3 +4,6 @@ langchain-core
 langchain-groq
 pydantic
 python-dotenv
+langchain-community
+pypdf
+beautifulsoup4

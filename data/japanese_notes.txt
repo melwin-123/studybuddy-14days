@@ -1,0 +1,4 @@
+Hiragana is one of the three writing systems used in Japanese.
+It is commonly used for native Japanese words and grammatical endings.
+Katakana is commonly used for foreign loanwords.
+Kanji are characters that represent meanings and are used alongside Hiragana and Katakana.

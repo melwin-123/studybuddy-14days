@@ -44,8 +44,8 @@ Implemented conversational history and a system persona to make KotobaAI behave 
 ### Day 07 – Mini Project: Streamlit Web Application
 Integrated the chatbot, explanation chain, and flashcard generator into an interactive Streamlit application.
 
-### Day 08–14 – Coming Soon
-Continuing to explore AI agents and improve KotobaAI with new capabilities.
+### Day 08 - Document Loading & Summarisation
+Loaded PDF, TXT, and web documents using LangChain, extracted metadata, and implemented and compared Stuff and Map-Reduce summarisation techniques in KotobaAI.
 
 ## 🛠️ Tech Stack
 

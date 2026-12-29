@@ -8,8 +8,14 @@ from langchain_core.messages import (
 )
 
 from kotobaAI.chat import chat
-from kotobaAI.chains import study_chain, make_flashcards
+from kotobaAI.chains import (
+    study_chain,
+    make_flashcards,
+    map_reduce_summarise
+)
 
+from kotobaAI.loaders import load_all
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # ---------------------------------
 # PAGE CONFIGURATION
@@ -61,6 +67,9 @@ if "explanation" not in st.session_state:
 if "flashcards" not in st.session_state:
     st.session_state.flashcards = None
 
+if "document_summary" not in st.session_state:
+    st.session_state.document_summary = None
+
 
 # ---------------------------------
 # SIDEBAR
@@ -87,6 +96,11 @@ explain_button = st.sidebar.button(
 
 flashcard_button = st.sidebar.button(
     "🗂️ Flashcards",
+    use_container_width=True
+)
+
+summarise_button = st.sidebar.button(
+    "📄 Summarise My Notes",
     use_container_width=True
 )
 
@@ -138,6 +152,43 @@ if flashcard_button:
         st.sidebar.warning("Please enter a topic first.")
 
 
+
+# ---------------------------------
+# DOCUMENT SUMMARISATION MODE
+# ---------------------------------
+
+if summarise_button:
+
+    try:
+        with st.spinner("Loading your study materials..."):
+
+            documents = load_all("data")
+
+        if documents:
+
+            # Split documents into smaller chunks
+            splitter = RecursiveCharacterTextSplitter(
+                chunk_size=1000,
+                chunk_overlap=150
+            )
+
+            chunks = splitter.split_documents(documents)
+
+        
+            # Map-Reduce summarisation
+            with st.spinner("Summarising your notes..."):
+
+                st.session_state.document_summary = map_reduce_summarise(chunks)
+
+                st.session_state.explanation = None
+                st.session_state.flashcards = None
+
+        else:
+            st.warning("No PDF or TXT documents found in data folder.")
+
+    except Exception as e:
+        st.error(f"Summarisation failed: {e}")
+
 # ---------------------------------
 # DISPLAY EXPLANATION
 # ---------------------------------
@@ -174,6 +225,17 @@ if st.session_state.flashcards:
 
     st.divider()
 
+# ---------------------------------
+# DISPLAY DOCUMENT SUMMARY
+# ---------------------------------
+
+if st.session_state.document_summary:
+
+    st.subheader("📄 Summary of Your Study Materials")
+
+    st.markdown(st.session_state.document_summary)
+
+    st.divider()
 
 # ---------------------------------
 # CHAT MODE
