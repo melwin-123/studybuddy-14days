@@ -7,3 +7,6 @@ python-dotenv
 langchain-community
 pypdf
 beautifulsoup4
+langchain-huggingface
+sentence-transformers
+scikit-learn
