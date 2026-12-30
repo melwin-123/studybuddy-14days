@@ -47,11 +47,19 @@ Integrated the chatbot, explanation chain, and flashcard generator into an inter
 ### Day 08 - Document Loading & Summarisation
 Loaded PDF, TXT, and web documents using LangChain, extracted metadata, and implemented and compared Stuff and Map-Reduce summarisation techniques in KotobaAI.
 
+### Day 09 - Text Splitting and Embeddings
+Implemented document chunking using RecursiveCharacterTextSplitter, experimented with different chunk sizes and overlaps, generated 384-dimensional embeddings using Hugging Face's all-MiniLM-L6-v2 model, and explored semantic similarity using cosine similarity.
+
+### Day10 - Vector Databases and Semantic Search
+Implemented a persistent Chroma vector database in KotobaAI, generated document embeddings, experimented with similarity and MMR retrieval using different k values, and tested semantic search with five Japanese-learning questions.
+
 ## 🛠️ Tech Stack
 
 - Python
 - LangChain
 - Groq
+- Hugging Face Sentence Transformers
+- Chroma Vector Database
 - Pydantic
 - Streamlit
 - Git & GitHub
