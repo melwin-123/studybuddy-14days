@@ -1,5 +1,8 @@
 
 import streamlit as st
+from kotobaAI.rag import create_rag_chain
+from kotobaAI.kb import build_index, get_retriever
+from kotobaAI.loaders import load_all
 
 from langchain_core.messages import (
     HumanMessage,
@@ -16,6 +19,24 @@ from kotobaAI.chains import (
 
 from kotobaAI.loaders import load_all
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+# Initialize RAG chain only once
+@st.cache_resource
+def get_rag_chain():
+
+    docs = load_all("data")
+
+    vector_store = build_index(docs)
+
+    retriever = get_retriever(
+        vector_store,
+        k=4
+    )
+
+    return create_rag_chain(retriever)
+
+
+rag_chain = get_rag_chain()
 
 # ---------------------------------
 # PAGE CONFIGURATION
@@ -101,6 +122,11 @@ flashcard_button = st.sidebar.button(
 
 summarise_button = st.sidebar.button(
     "📄 Summarise My Notes",
+    use_container_width=True
+)
+
+ask_notes_button = st.sidebar.button(
+    "📚 Ask My Notes",
     use_container_width=True
 )
 
@@ -236,6 +262,75 @@ if st.session_state.document_summary:
     st.markdown(st.session_state.document_summary)
 
     st.divider()
+
+# ---------------------------------
+# ASK MY NOTES MODE (RAG)
+# ---------------------------------
+
+if ask_notes_button:
+
+    st.session_state.ask_notes_mode = True
+
+if "ask_notes_mode" not in st.session_state:
+    st.session_state.ask_notes_mode = False
+
+
+if st.session_state.ask_notes_mode:
+
+    st.subheader("📚 Ask My Notes")
+
+    st.write(
+        "Ask questions based on your Japanese learning documents."
+    )
+
+    question = st.text_input(
+        "Enter your question",
+        placeholder="Example: What are the two kana scripts?"
+    )
+
+    if st.button("🔍 Find Answer"):
+
+        if question.strip():
+
+            try:
+                with st.spinner("Searching your notes..."):
+
+                    result = rag_chain.invoke({
+                        "question": question
+                    })
+
+                st.markdown("### Answer")
+                st.write(result["answer"])
+
+                st.markdown("### 📄 Sources")
+
+                with st.expander("View retrieved sources"):
+
+                    for index, doc in enumerate(
+                        result["retrieved_docs"],
+                        start=1
+                    ):
+
+                        source = doc.metadata.get(
+                            "source", "Unknown source"
+                        )
+
+                        page = doc.metadata.get(
+                            "page", "Not available"
+                        )
+
+                        st.write(f"**Source {index}**")
+         
+                        st.write(f"File: {source}")
+                        st.write(f"Page: {page}")
+                        st.write(doc.page_content)
+                        st.divider()
+
+            except Exception as e:
+                st.error(f"RAG failed: {e}")
+
+        else:
+            st.warning("Please enter a question.")
 
 # ---------------------------------
 # CHAT MODE
