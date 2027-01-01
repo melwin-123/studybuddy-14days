@@ -50,8 +50,19 @@ Loaded PDF, TXT, and web documents using LangChain, extracted metadata, and impl
 ### Day 09 - Text Splitting and Embeddings
 Implemented document chunking using RecursiveCharacterTextSplitter, experimented with different chunk sizes and overlaps, generated 384-dimensional embeddings using Hugging Face's all-MiniLM-L6-v2 model, and explored semantic similarity using cosine similarity.
 
-### Day10 - Vector Databases and Semantic Search
+### Day 10 - Vector Databases and Semantic Search
 Implemented a persistent Chroma vector database in KotobaAI, generated document embeddings, experimented with similarity and MMR retrieval using different k values, and tested semantic search with five Japanese-learning questions.
+
+### Day 11 - Build a RAG ChatBot wiht sources
+Successfully implemented a Retrieval-Augmented Generation (RAG) pipeline in KotobaAI and integrated it into Streamlit. The application can now retrieve relevant information from Japanese learning documents, generate context-based answers, and identify questions that cannot be answered using the available notes.
+
+### Day 12 - Introduction to n8n
+Explored n8n and built my first AI-powered visual workflow using Manual Trigger, HTTP Request, Edit Fields, and Basic LLM Chain, integrating Wikipedia API data with Groq to generate Japanese learning points.
+
+### Day 13
+
+### Day 14
+
 
 ## 🛠️ Tech Stack
 

@@ -1,4 +1,4 @@
- # Day 11 – Retrieval-Augmented Generation (RAG)
+ # Day 11 – Build a RAG ChatBot wiht sources
 
 ## What I Learned
 
