@@ -1,0 +1,158 @@
+{
+  "name": "KotobaAI – Day 13 AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a6f28919-fcdc-4691-9803-5cee02e730d3",
+      "name": "When chat message received",
+      "webhookId": "dbafa2e6-1d52-4274-b92a-749eaf3c2530"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are KotobaAI, a friendly Japanese learning assistant.\n\nYour purpose is to help beginners learn Japanese, including Hiragana, Katakana, vocabulary, Kanji, grammar and basic Japanese facts.\n\nInstructions:\n1. Explain concepts in simple English.\n2. Keep answers concise and beginner-friendly.\n3. Use Wikipedia when you need to verify factual information.\n4. Use the Calculator tool for mathematical calculations.\n5. Remember relevant information shared earlier in the conversation.\n6. If you are unsure, be honest instead of inventing information.\n7. End every response with a short question to check the learner's understanding."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "79b428f1-a402-40a6-bb71-9483996fc30f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "5b4ef2b2-6acb-416f-a652-cbc2a28457ab",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "aTB0NMK4q78j2P7W",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "8d18e337-c973-4aec-b73f-fb158251e4d3",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "ba567da1-77e8-4db0-8725-f2056491eb73",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        576,
+        400
+      ],
+      "id": "ac28bf6d-4ca9-4eff-a295-6beb01890a84",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fcca95ac-e36e-4509-b48f-ad9221fad228",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "246ada97d4325e40441ab6d3acacbec13df297822312362e5bc2234459d9cbe1"
+  },
+  "nodeGroups": [],
+  "id": "IRTi15y3KH6pxoHW",
+  "tags": []
+}

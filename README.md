@@ -59,9 +59,10 @@ Successfully implemented a Retrieval-Augmented Generation (RAG) pipeline in Koto
 ### Day 12 - Introduction to n8n
 Explored n8n and built my first AI-powered visual workflow using Manual Trigger, HTTP Request, Edit Fields, and Basic LLM Chain, integrating Wikipedia API data with Groq to generate Japanese learning points.
 
-### Day 13
+### Day 13 - Building My First AI Agent in n8n
+Built KotobaAI v0.3, an AI Agent in n8n using Groq Chat Model, Simple Memory, Wikipedia and Calculator tools. Tested automatic tool selection and conversational memory.
 
-### Day 14
+### Day 14 - Building a Production-Grade RAG System in n8n Using NVIDIA NIMs
 
 
 ## 🛠️ Tech Stack
